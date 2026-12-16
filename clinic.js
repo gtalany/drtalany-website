@@ -1,5 +1,5 @@
 // Clinic details live in one place. Fill these in and every page updates.
-var CLINIC = { phone: "", fax: "", email: "info@drtalany.com" };
+var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany.com" };
 
 (function () {
   document.querySelectorAll("[data-fill]").forEach(function (el) {

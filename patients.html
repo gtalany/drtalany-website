@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&family=Lato:wght@300;400;700&family=Montserrat:wght@300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1220s">
+<link rel="stylesheet" href="styles.css?v=1220t">
 </head>
 <body class="subpage inner">
 
@@ -25,13 +25,14 @@
 
 <header class="site-header">
   <div class="bar">
-    <div class="bar-left"><a href="patients.html#visit">Book a visit</a></div>
+    <div class="bar-left"><a href="patients.html#visit">Book a visit</a><span class="sep" aria-hidden="true">|</span><span class="bar-phone" data-fill="phone"><a href="tel:+16048758889">604-875-8889</a></span></div>
     <a class="brand" href="index.html#top" aria-label="Dr. George Talany, home"><svg class="logo" viewBox="-372 44 926 212" role="img" aria-label="Dr. George Talany"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="-340" y1="58" x2="548" y2="258"><stop offset="0" stop-color="#bddfe4"/><stop offset=".55" stop-color="#90c7d0"/><stop offset="1" stop-color="#4f93a5"/></linearGradient></defs><g transform="translate(0 -8)"><g fill="url(#lg)"><path d="M40 124 C140 122 220 58 315 58 C415 58 490 118 548 168 C478 128 405 75 318 75 C235 75 150 124 40 124Z"/><path d="M548 168 C500 205 430 258 335 258 C280 258 235 244 196 222 C240 242 285 251 335 250 C415 246 474 198 513 148 Z"/></g><g transform="translate(239.4 79.4) scale(1.652)"><g fill="none" stroke="url(#lg)" stroke-width="2"><circle cx="50" cy="50" r="46"/><path d="M54.69 20.37 A30 30 0 0 1 79.63 45.31 M79.63 54.69 A30 30 0 0 1 54.69 79.63 M45.31 79.63 A30 30 0 0 1 20.37 54.69 M20.37 45.31 A30 30 0 0 1 45.31 20.37"/></g><g fill="#fff" transform="translate(5 5) scale(.9)"><path d="M50 8 L52.6 47.4 L92 50 L52.6 52.6 L50 92 L47.4 52.6 L8 50 L47.4 47.4Z"/><path d="M50 28 L51.8 48.2 L72 50 L51.8 51.8 L50 72 L48.2 51.8 L28 50 L48.2 48.2Z" transform="rotate(45 50 50)"/></g></g></g><text x="214" y="178" text-anchor="end" font-family="Montserrat, sans-serif" font-weight="300" font-size="40" letter-spacing="9" fill="#fff">DR. GEORGE TALANY</text></svg></a>
     <nav class="topnav" aria-label="Main"><a href="about.html">About</a><a href="philosophy.html">Philosophy</a><a href="index.html#care">Areas of care</a><a href="patient-education.html">Patient education</a><a href="patients.html">Patients</a><a href="reviews.html">Reviews</a><a href="#contact">Contact</a></nav>
-    <div class="bar-right"><a class="book-btn" href="patients.html#visit">Book a visit</a>
+    <div class="bar-right"><a class="top-phone" href="tel:+16048758889" aria-label="Call the office at 604-875-8889"><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a13 13 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg><span>604-875-8889</span></a>
+    <a class="book-btn" href="patients.html#visit">Book a visit</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-word">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
   </div>
-  <nav id="menu" class="menu" aria-label="Menu" hidden><a href="index.html#top">Home</a><a href="about.html">About</a><a href="philosophy.html">Philosophy</a><a href="index.html#care">Areas of care</a><a href="patient-education.html">Patient education</a><a href="patients.html">Patients</a><a href="reviews.html">Reviews</a><a href="#contact">Contact</a></nav>
+  <nav id="menu" class="menu" aria-label="Menu" hidden><a href="index.html#top">Home</a><a href="about.html">About</a><a href="philosophy.html">Philosophy</a><a href="index.html#care">Areas of care</a><a href="patient-education.html">Patient education</a><a href="patients.html">Patients</a><a href="reviews.html">Reviews</a><a href="#contact">Contact</a><a class="menu-call" href="tel:+16048758889">Call 604-875-8889</a></nav>
 </header>
 
 <main id="main">
@@ -66,13 +67,13 @@
     <div class="panel" id="panel-referrers" role="tabpanel" aria-labelledby="tab-referrers" hidden>
       <div class="three">
         <div class="reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="9" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>How to refer</h3>
-          <p>Our fax number for referrals will be announced soon. Our team contacts your patient directly, and you receive a note after every visit.</p>
-          <p>For general questions, email <a href="mailto:info@drtalany.com">info@drtalany.com</a>. Please don't include patient details.</p>
+          <p>Fax referrals to <strong data-fill="fax">604-879-9154</strong>. <span class="ln"></span>Our team contacts your patient directly, and you receive a note after every visit.</p>
+          <p>To discuss a case first, call the office at <strong data-fill="phone"><a href="tel:+16048758889">604-875-8889</a></strong>.</p>
           <p>Co-management with optometry is welcome.</p></div>
         <div class="reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h7"/></svg></span><h3>Please include</h3>
           <ul><li>Demographics, PHN and phone numbers</li><li>Reason for referral and urgency</li><li>Acuity, refraction and pressures (if possible)</li><li>Relevant imaging and medications</li></ul></div>
         <div class="reveal urgent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span><h3>Urgent referrals</h3>
-          <p>Our phone line for urgent referrals is not open yet.<span class="ln"></span>Please send the patient to the nearest emergency department.</p></div>
+          <p>Please phone the office during clinic hours so we can triage your patient promptly.<span class="ln"></span>If we can't be reached, send the patient to the nearest emergency department.</p></div>
       </div>
     </div>
   </div>
@@ -96,7 +97,7 @@
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">Common questions</p><h2>Good to know</h2><span class="rule"></span></div>
     <div class="faq">
-      <details class="reveal"><summary>Do I need a referral to see Dr.&nbsp;Talany?</summary><p>For most visits, yes. <span class="ln"></span>In British Columbia, ophthalmologists see patients by referral from a provider. <span class="ln"></span>Your optometrist, family doctor, nurse practitioner or another specialist can send a referral to the clinic, and our office will call you with an appointment.</p></details><details class="reveal"><summary>Can I book without a referral?</summary><p>Yes, in two situations: when the service is not covered by MSP, such as refractive lens exchange, or when you do not have BC medical coverage. <span class="ln"></span>Fees are explained before you book.</p></details><details class="reveal"><summary>Is cataract surgery covered by MSP?</summary><p>Cataract surgery with a standard lens implant is covered by the BC Medical Services Plan. <span class="ln"></span>Some lens implants and tests are not covered. <span class="ln"></span>If one of these could suit you, the options and costs are explained before you decide, and choosing a standard lens is always available.</p></details><details class="reveal"><summary>What does Dr.&nbsp;Talany treat?</summary><p>Dr.&nbsp;Talany is a comprehensive ophthalmologist and cataract surgeon. <span class="ln"></span>He sees cataracts, corneal and ocular surface conditions such as keratoconus, Fuchs dystrophy and severe dry eye, glaucoma, diabetic eye disease, and urgent problems such as flashes and floaters. <span class="ln"></span>He also removes eyelid lumps and performs <span class="nb">in-office</span> laser procedures.</p></details><details class="reveal"><summary>Where is the clinic, and where is surgery done?</summary><p>Our new clinic location in Vancouver will be announced soon. <span class="ln"></span>Dr.&nbsp;Talany operates at the Eye Care Centre at Vancouver General Hospital.</p></details><details class="reveal"><summary>Do you fill out driver's, ICBC or WorkSafeBC forms?</summary><p>Yes. Dr.&nbsp;Talany completes driver's medical and vision forms, and does eye assessments for ICBC and WorkSafeBC. <span class="ln"></span>There may be a fee, so please ask the office first. Bring the form to your visit.</p></details><details class="reveal"><summary>Can I have a virtual visit?</summary><p>Some visits can be virtual. <span class="ln"></span>Many eye problems need an exam in person, so the office will tell you which kind you need.</p></details><details class="reveal"><summary>Which languages does Dr.&nbsp;Talany speak?</summary><p>English, French and Arabic.</p></details>
+      <details class="reveal"><summary>Do I need a referral to see Dr.&nbsp;Talany?</summary><p>For most visits, yes. <span class="ln"></span>In British Columbia, ophthalmologists see patients by referral from a provider. <span class="ln"></span>Your optometrist, family doctor, nurse practitioner or another specialist can fax a referral to the clinic, and our office will call you with an appointment.</p></details><details class="reveal"><summary>Can I book without a referral?</summary><p>Yes, in two situations: when the service is not covered by MSP, such as refractive lens exchange, or when you do not have BC medical coverage. <span class="ln"></span>Fees are explained before you book.</p></details><details class="reveal"><summary>Is cataract surgery covered by MSP?</summary><p>Cataract surgery with a standard lens implant is covered by the BC Medical Services Plan. <span class="ln"></span>Some lens implants and tests are not covered. <span class="ln"></span>If one of these could suit you, the options and costs are explained before you decide, and choosing a standard lens is always available.</p></details><details class="reveal"><summary>What does Dr.&nbsp;Talany treat?</summary><p>Dr.&nbsp;Talany is a comprehensive ophthalmologist and cataract surgeon. <span class="ln"></span>He sees cataracts, corneal and ocular surface conditions such as keratoconus, Fuchs dystrophy and severe dry eye, glaucoma, diabetic eye disease, and urgent problems such as flashes and floaters. <span class="ln"></span>He also removes eyelid lumps and performs <span class="nb">in-office</span> laser procedures.</p></details><details class="reveal"><summary>Where is the clinic, and where is surgery done?</summary><p>The clinic is at Suite&nbsp;1601, 805 West Broadway in Vancouver, at Broadway and Willow Street. <span class="ln"></span>Dr.&nbsp;Talany operates at the Eye Care Centre at Vancouver General Hospital, one block away.</p></details><details class="reveal"><summary>Do you fill out driver's, ICBC or WorkSafeBC forms?</summary><p>Yes. Dr.&nbsp;Talany completes driver's medical and vision forms, and does eye assessments for ICBC and WorkSafeBC. <span class="ln"></span>There may be a fee, so please ask the office first. Bring the form to your visit.</p></details><details class="reveal"><summary>Can I have a virtual visit?</summary><p>Some visits can be virtual. <span class="ln"></span>Many eye problems need an exam in person, so the office will tell you which kind you need.</p></details><details class="reveal"><summary>Which languages does Dr.&nbsp;Talany speak?</summary><p>English, French and Arabic.</p></details>
     </div>
   </div>
 </section>
@@ -105,14 +106,15 @@
   <div class="wrap contact-grid">
     <div class="reveal from-left">
       <p class="eyebrow">Contact</p>
-      <h2 class="display">New clinic location<br>to be announced</h2>
-      <p>Vancouver, BC. We will post the address, phone and fax numbers here soon.</p>
+      <h2 class="display">Suite&nbsp;1601,<br>805 West Broadway</h2>
+      <p>Vancouver, BC&nbsp;V5Z&nbsp;1K1 · Broadway at Willow Street, one block from Vancouver General Hospital</p>
+      <a class="btn light" href="https://www.google.com/maps/dir/?api=1&amp;destination=805+West+Broadway%2C+Vancouver%2C+BC+V5Z+1K1" target="_blank" rel="noopener">Get directions</a>
     </div>
     <dl class="reveal from-right">
-      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a13 13 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg><span>Phone</span></dt><dd data-fill="phone">To be announced</dd></div>
-      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9V3.5h8.2L19 6.3V9"/><path d="M8 9h11.5A1.5 1.5 0 0 1 21 10.500V18a1.500 1.500 0 0 1-1.500 1.500H8z"/><rect x="3" y="8" width="5" height="12" rx="1.500"/><path d="M11.500 12.500h6"/><path d="M11.600 16h.01M14.500 16h.01M17.400 16h.01" stroke-width="2"/></svg><span>Fax</span></dt><dd data-fill="fax">To be announced</dd></div>
+      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a13 13 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg><span>Phone</span></dt><dd data-fill="phone"><a href="tel:+16048758889">604-875-8889</a></dd></div>
+      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9V3.5h8.2L19 6.3V9"/><path d="M8 9h11.5A1.5 1.5 0 0 1 21 10.500V18a1.500 1.500 0 0 1-1.500 1.500H8z"/><rect x="3" y="8" width="5" height="12" rx="1.500"/><path d="M11.500 12.500h6"/><path d="M11.600 16h.01M14.500 16h.01M17.400 16h.01" stroke-width="2"/></svg><span>Fax</span></dt><dd data-fill="fax">604-879-9154</dd></div>
       <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3.600 7l8.400 6.300L20.400 7"/></svg><span>Email</span></dt><dd><a href="mailto:info@drtalany.com">info@drtalany.com</a><small>General inquiries only. Please don't email personal health information.</small></dd></div>
-      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/></svg><span>Hours</span></dt><dd>To be announced</dd></div>
+      <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/></svg><span>Hours</span></dt><dd>Monday to Friday, 8:00&nbsp;am to 4:00&nbsp;pm<small>Closed for lunch, 12:00 to 1:00&nbsp;pm</small></dd></div>
     </dl>
   </div>
 </section>
@@ -130,7 +132,7 @@
   </div>
 </footer>
 
-<script src="clinic.js?v=1220s"></script>
-<script src="assistant.js?v=1220s"></script>
+<script src="clinic.js?v=1220t"></script>
+<script src="assistant.js?v=1220t"></script>
 </body>
 </html>
