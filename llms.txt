@@ -34,6 +34,7 @@
 - [Patient education (plain-language guides)](https://drtalany.com/patient-education.html)
 - [Cataract surgery](https://drtalany.com/cataract-surgery.html)
 - [Lens surgery (refractive lens exchange)](https://drtalany.com/lens-surgery.html)
+- [Lens options](https://drtalany.com/lens-options.html)
 - [Cornea care](https://drtalany.com/cornea.html)
 - [Laser in the office (YAG, iridotomy, SLT)](https://drtalany.com/laser.html)
 - [General eye care](https://drtalany.com/general-eye-care.html)
