@@ -168,7 +168,7 @@ var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany
   var tl = document.querySelector('[data-timeline]'); if (!tl) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var list = tl.querySelector('.tl-list'), items = [].slice.call(tl.querySelectorAll('.tl-item')), tick = false;
-  var now = 0, want = 0, last = 0, going = false, FULL = 3200;      // ms: the line never fills faster than this, however fast you scroll
+  var now = 0, want = 0, last = 0, going = false, FULL = 1500;      // ms: the line never fills faster than this, however fast you scroll
   tl.classList.add('tl-live');
   function draw() {
     var n = items.length;
@@ -182,8 +182,8 @@ var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany
   }
   function run() {
     tick = false;
-    var r = list.getBoundingClientRect(), from = innerHeight * 0.86, left = document.documentElement.scrollHeight - innerHeight - scrollY;
-    var to = Math.max(innerHeight * 0.24, Math.min(r.top - left, from - 80));       // always finishes, even near the end of the page
+    var r = list.getBoundingClientRect(), from = innerHeight * 0.9, left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    var to = Math.max(innerHeight * 0.42, Math.min(r.top - left, from - 80));       // always finishes, even near the end of the page
     want = Math.max(0, Math.min(1, (from - r.top) / (from - to)));
     if (!going && want !== now) { going = true; last = performance.now(); requestAnimationFrame(glide); }
   }
