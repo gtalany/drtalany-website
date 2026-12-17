@@ -145,11 +145,19 @@ var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany
     if (i === cur) return; cur = i; sec.setAttribute('data-step', i);
     for (var k = 0; k < n; k++) { steps[k].classList.toggle('is-on', k === i); if (dots[k]) dots[k].classList.toggle('is-on', k === i); }
   }
+  var want = 0, pace = 0, HOLD = 650;                 // each point stays up at least this long, so one big swipe can't skip any
+  function walk() {
+    pace = 0; if (want === cur) return;
+    set(cur + (want > cur ? 1 : -1));
+    if (want !== cur) pace = setTimeout(walk, HOLD);
+  }
   function upd() {
     tick = false;
     var r = track.getBoundingClientRect(), span = r.height - window.innerHeight;
     var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    set(Math.min(n - 1, Math.floor(p * n * 0.999)));
+    want = Math.min(n - 1, Math.floor(p * n * 0.999));
+    if (cur < 0 || r.bottom < 0 || r.top > window.innerHeight) { clearTimeout(pace); pace = 0; set(want); return; }
+    if (want !== cur && !pace) { set(cur + (want > cur ? 1 : -1)); pace = setTimeout(walk, HOLD); }
   }
   function req() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
   window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); upd();
@@ -160,13 +168,24 @@ var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany
   var tl = document.querySelector('[data-timeline]'); if (!tl) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var list = tl.querySelector('.tl-list'), items = [].slice.call(tl.querySelectorAll('.tl-item')), tick = false;
+  var now = 0, want = 0, last = 0, going = false, FULL = 3200;      // ms: the line never fills faster than this, however fast you scroll
   tl.classList.add('tl-live');
+  function draw() {
+    var n = items.length;
+    list.style.setProperty('--tl', (now * 100).toFixed(1) + '%');
+    items.forEach(function (it, i) { it.classList.toggle('on', now >= i / (n - 1) - 0.02 && now > 0.02); });
+  }
+  function glide(t) {
+    var step = Math.min(200, t - last) / FULL; last = t;
+    now = Math.abs(want - now) <= step ? want : now + (want > now ? step : -step);
+    draw(); going = now !== want; if (going) requestAnimationFrame(glide);
+  }
   function run() {
     tick = false;
-    var r = list.getBoundingClientRect(), n = items.length;
-    var p = Math.max(0, Math.min(1, (innerHeight * 0.92 - r.top) / (innerHeight * 0.42)));
-    list.style.setProperty('--tl', (p * 100).toFixed(1) + '%');
-    items.forEach(function (it, i) { it.classList.toggle('on', p >= i / (n - 1) - 0.02 && p > 0.02); });
+    var r = list.getBoundingClientRect(), from = innerHeight * 0.86, left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    var to = Math.max(innerHeight * 0.24, Math.min(r.top - left, from - 80));       // always finishes, even near the end of the page
+    want = Math.max(0, Math.min(1, (from - r.top) / (from - to)));
+    if (!going && want !== now) { going = true; last = performance.now(); requestAnimationFrame(glide); }
   }
   function ask() { if (!tick) { tick = true; requestAnimationFrame(run); } }
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run();
