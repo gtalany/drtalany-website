@@ -23,6 +23,7 @@ var CLINIC = { phone: "604-875-8889", fax: "604-879-9154", email: "info@drtalany
     header.classList.toggle("menu-open", open);
   }
   btn.addEventListener("click", function () { setMenu(menu.hidden); });
+  window.addEventListener("resize", function () { if (!menu.hidden && !btn.offsetParent) setMenu(false); });   // full top bar showing: close the menu
   menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
 
