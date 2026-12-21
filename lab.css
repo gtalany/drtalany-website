@@ -12,7 +12,8 @@
 .cx-cornea { fill: rgba(170,235,245,.1); stroke: #bfeef2; stroke-width: 3; } .cx-nerve { fill: #cfd8de; fill-opacity: .22; }
 .cx-iris { fill: none; stroke: url(#cxi); stroke-width: 11; stroke-linecap: round; } .cx-bag { fill: none; stroke: rgba(191,238,240,.5); stroke-width: 1.2; stroke-dasharray: 4 5; opacity: 0; }
 .cx-zon { fill: none; stroke: rgba(191,238,240,.4); stroke-width: 1; }
-.cx-rays path { fill: none; stroke: #fff3c4; stroke-width: 3.2; filter: drop-shadow(0 0 5px rgba(255,236,170,.9)); stroke-linejoin: round; stroke-linecap: round; }
+.cx-rays { mix-blend-mode: screen; } .cx-rays path { fill: none; stroke: #fff6dc; stroke-opacity: .2; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.cx-rays path.cx-beam { stroke: none; fill: url(#cxbg); filter: url(#cxbm); } .cx-rays path.cx-fan { stroke: none; fill: url(#cxsg); filter: url(#cxsoft); } .cx-rays path.cx-fl { stroke: #fffdf2; stroke-opacity: .4; stroke-width: 2; stroke-dasharray: 70 306; filter: url(#cxglow); display: none; }
 .cx-spot { fill: #fffbe6; } .cx-haze { fill: #ffe7a0; }
 .cx-new path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; } .cx-glint { fill: #a4f4fb; opacity: .35; }
 .cx-tool path { stroke: #eef4f7; stroke-width: 8; stroke-linecap: round; } .cx-tool circle { fill: none; stroke: #a4f4fb; stroke-width: 2; }
@@ -32,13 +33,14 @@
 .cx-view figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: .8rem; color: rgba(255,255,255,.6); } .cx-view b { font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: #9fe0e4; }
 .cx-bar { position: absolute; right: clamp(10px, 2.2vw, 34px); top: calc(50% + var(--header) / 2); width: 3px; height: min(46vh, 340px); transform: translateY(-50%); background: rgba(255,255,255,.16); border-radius: 3px; overflow: hidden; } .cx-bar i { display: block; height: 100%; width: 100%; background: #a4f4fb; transform-origin: 50% 0; transform: scaleY(0); }
 /* driven by scroll */
-.cx-on .cx-in1 { opacity: calc(1 - max(var(--sc, 0) * .75, var(--gapv, 0))); } .cx-on .cx-scat { opacity: calc(var(--sc, 0) * .7); } .cx-on .cx-gap { opacity: var(--gapv, 0); }
-.cx-on .cx-scat path { stroke-width: 2; } .cx-on .cx-spot { opacity: calc(1 - max(var(--sc, 0), var(--gapv, 0))); } .cx-on .cx-haze { opacity: calc(max(var(--sc, 0), var(--gapv, 0)) * .5); }
-.cx-on .cx-in1 path, .cx-on .cx-gap path { stroke-dasharray: 14 7; animation: cxflow 1.4s linear infinite; }
-@keyframes cxflow { to { stroke-dashoffset: -21; } }
+.cx-on .cx-in1 { opacity: calc(1 - max(var(--sc, 0) * .75, var(--gapv, 0))); } .cx-on .cx-scat { opacity: var(--sc, 0); } .cx-on .cx-gap { opacity: var(--gapv, 0); }
+ .cx-on .cx-spot { opacity: calc(1 - max(var(--sc, 0), var(--gapv, 0))); } .cx-on .cx-haze { opacity: calc(max(var(--sc, 0), var(--gapv, 0)) * .75); }
+.cx-on .cx-rays path.cx-fl { display: inline; animation: cxflow 4.6s linear infinite; } .cx-on .cx-rays path.cx-fl:nth-of-type(2n) { animation-delay: -1.1s; } .cx-on .cx-rays path.cx-beam { animation: cxbreath 4s ease-in-out infinite; }
+@keyframes cxflow { from { stroke-dashoffset: 376; } to { stroke-dashoffset: 0; } } @keyframes cxbreath { 50% { opacity: .82; } }
+@media (prefers-reduced-motion: reduce) { .cx-on .cx-rays path.cx-fl, .cx-on .cx-rays path.cx-beam { animation: none; } .cx-on .cx-rays path.cx-fl { display: none; } }
 .cx-on .cx-fy { opacity: min(1, calc(var(--c, 0) * 2.4)); } .cx-on .cx-fy2 { opacity: calc(var(--c, 0) * .55); } .cx-on .cx-fb { opacity: calc(max(0, var(--c, 0) - .45) * 1.5); }
 .cx-on .cx-old { opacity: calc(1 - var(--out, 0)); transform-box: fill-box; transform-origin: 30% 58%; transform: scale(calc(1 - var(--out, 0) * .75)); }
-.cx-on .cx-tool { opacity: var(--tool, 0); transform: translate(calc((1 - var(--tool, 0)) * -46px), calc((1 - var(--tool, 0)) * 34px)); }
+.cx-on .cx-tool { opacity: calc(var(--tool, 0) * .5); transform: translate(calc((1 - var(--tool, 0)) * 46px), calc((1 - var(--tool, 0)) * -32px)); }
 .cx-on .cx-new { opacity: min(1, calc(var(--new, 0) * 2)); transform-box: fill-box; transform-origin: 50% 50%; transform: translate(calc((1 - var(--new, 0)) * -64px), calc((1 - var(--new, 0)) * 46px)) rotate(calc((1 - var(--new, 0)) * -54deg)) scaleY(calc(.35 + var(--new, 0) * .65)); }
 .cx-on .cx-glint { opacity: calc(var(--new, 0) * (1 - var(--new, 0)) * 3); }
 .cx-on .cx-bag { opacity: max(var(--out, 0), var(--new, 0)); } .cx-on .cx-lab { opacity: var(--lab, 1); } .cx-on .cx-zoom { opacity: var(--zoom, 0); } .cx-on .cx-tint { opacity: calc(var(--c, 0) * .5); }
@@ -88,3 +90,28 @@
 @media print { .vs, .cx-view, .cx-bar { display: none !important; } }
 
 .cx-lab path, .cx-lead { filter: drop-shadow(0 0 2px rgba(4,10,22,.95)); } .cx-lab text { paint-order: stroke; stroke: rgba(9,18,31,.85); stroke-width: 5px; stroke-linejoin: round; }
+
+/* light drawn as fine rays (George picked this, 21 Dec 2026) */
+.cx .cx-rays path.cx-beam { opacity: .6; animation: none; } .cx .cx-rays path:not(.cx-beam):not(.cx-fl):not(.cx-fan) { stroke: #ffe9a8; stroke-opacity: .8; stroke-width: 1.5; filter: drop-shadow(0 0 3px rgba(255,226,150,.85)); }
+.cx-on .cx-scat path:not(.cx-fan) { stroke-opacity: .5; stroke-width: 1.2; filter: drop-shadow(0 0 3px rgba(255,226,150,.7)); } .cx .cx-rays path.cx-fl { stroke-opacity: .85; stroke-width: 2.2; stroke-dasharray: 34 342; }
+
+.cx-rays circle { fill: #ffedb8; opacity: .3; filter: url(#cxsoft); } .cx.cx-on .cx-rays.cx-scat path:not(.cx-beam):not(.cx-fl):not(.cx-fan) { stroke: #ffedb4; stroke-opacity: .55; stroke-width: 1.8; filter: blur(.8px); }
+
+
+
+/* desktop layout (21 Dec 2026, after George: the "what you see" picture was too small next to the eye): words on top, picture and eye side by side as an equal pair */
+.cx-cap { display: none; }
+@media (min-width: 861px) {
+  .cx-on .cx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "eb steps" "head steps" "view art"; column-gap: clamp(24px, 3vw, 48px); row-gap: 0; align-items: center; }
+  .cx-on .cx-copy { display: contents; } .cx-on .cx .eyebrow, .cx-on .eyebrow { grid-area: eb; margin: 0 0 6px; } .cx-on h2 { grid-area: head; margin: 0 0 22px; align-self: start; }
+  .cx-on .cx-steps { grid-area: steps; height: 150px; align-self: start; } .cx-on .cx-step h3 { margin-top: 0; }
+  .cx-on .cx-view { grid-area: view; max-width: none; width: min(100%, 78svh); margin: 0; display: flex; flex-direction: column-reverse; justify-self: start; }
+  .cx-on .cx-pic { aspect-ratio: 3 / 2; border-radius: 18px; } .cx-on .cx-pic img { object-position: 50% 50%; }
+  .cx-on .cx-view figcaption { margin: 0 0 10px; } .cx-on .cx-art { grid-area: art; width: min(100%, 74svh); justify-self: center; }
+  .cx-on .cx-cap { display: block; margin: 0 0 2px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #9fe0e4; text-align: left; }
+}
+
+/* the instrument: a soft, rounded, blunt probe. No needle (George, 21 Dec 2026: a needle looks scary to patients) */
+.cx-ph-body { fill: #f3f7f9; } .cx-ph-band { fill: #7cc7d3; } .cx-ph-shine { fill: rgba(255,255,255,.9); }
+.cx-ph-sleeve { fill: rgba(206,238,243,.9); } .cx-ph-glow { fill: #bff3f8; opacity: .55; }
+.cx-tool { filter: none; } .cx .cx-tool .cx-ph-glow { fill: none; }
