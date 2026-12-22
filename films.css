@@ -1,0 +1,39 @@
+video.pv:not(.v-eye){display:block;object-fit:cover;width:100%;height:auto}
+video.pv.wide{max-height:42vw;object-position:50% 43%}
+video.pv.city{max-height:24vw}
+video.pv.panel4{width:min(88%,780px);aspect-ratio:2/1;border-radius:22px;margin:32px auto 0;object-position:50% 38%}
+.demo4,.choices4,.ends4{display:flex;justify-content:space-between;gap:22px}
+.demo4,.range4{margin:40px auto 0}
+.demo4>div{flex:1;min-width:0}
+.demo4 h3{margin-bottom:14px}
+.compare4{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#112533}
+.compare4 video.pv{position:absolute;inset:0;height:100%}
+.demo4 input{width:100%;margin:12px 0 0;accent-color:#266776;height:32px;cursor:pointer}
+.ends4,.note4{font-size:16px}.note4{text-align:center;margin:24px 12px 0}
+.choices4{justify-content:center;flex-wrap:wrap;gap:8px}
+.choices4 button{font:inherit;background:white;border:1px solid #59828b;color:#163440;border-radius:36px;padding:10px 20px;cursor:pointer}
+.choices4 button[aria-pressed=true]{color:white;background:#184655}
+.range4 video.pv{margin-top:16px}
+.hero:has(.hero-video){background-image:url(images/hero-v4.jpg)}
+@media(max-width:640px){.demo4{flex-direction:column}video.pv.panel4{aspect-ratio:16/10}.range4 video.pv{width:100%}video.pv.wide{max-height:none;aspect-ratio:1.35}video.pv.city{aspect-ratio:2}.hero:has(.hero-video){background-image:url(images/hero-v4-mobile.jpg)}}
+
+/* Claude, 21 Dec 2026: on phones the moments film is cropped at the sides; keep the faces (they sit right of centre) in frame */
+@media(max-width:640px){#moments video.pv.wide{object-position:70% 43%}}
+.film-band{line-height:0;background:#131f33}
+
+/* 22 Dec 2026: one cataract slider under two pictures */
+.demo4{display:block}
+.demo4 h3{text-align:center;margin-bottom:18px}
+.pair4{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair4 figure{margin:0;min-width:0}
+.pair4 figcaption{margin-top:10px;text-align:center;font-size:.95rem}
+.demo4 input{display:block;width:min(100%,560px);margin:22px auto 0}
+.demo4 .ends4{width:min(100%,560px);margin:4px auto 0;font-size:.95rem}
+@media(max-width:640px){.pair4{grid-template-columns:1fr;gap:16px}}
+
+/* night street: one stacked film drawn to a canvas */
+.compare4 canvas.night4{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0c1420 url(images/night.jpg) center/cover}
+.compare4 video.src4{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+
+.compare4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.compare4 img.cloudy4{opacity:0}

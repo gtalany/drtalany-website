@@ -1,0 +1,64 @@
+/* Easy reading view. The buttons are quiet in the normal site; the mode itself only applies under html.easy. */
+.easy-btn { flex: none; width: 40px; height: 40px; padding: 0; margin-right: 6px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: none; color: #fff; opacity: .78; cursor: pointer; }
+.easy-btn:hover, .easy-btn:focus-visible { opacity: 1; border-color: rgba(255,255,255,.7); }
+.easy-btn svg { width: 22px; height: 22px; }
+.easy-btn[aria-pressed=true] { background: #fff; color: #131f33; opacity: 1; border-color: #fff; }
+.easy-foot { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 40px; border: 1px solid rgba(255,255,255,.3); background: none; color: inherit; font: inherit; cursor: pointer; }
+.easy-foot svg { width: 20px; height: 20px; }
+.easy-foot:hover, .easy-foot:focus-visible { border-color: rgba(255,255,255,.75); }
+@media (max-width: 600px) { .easy-btn { width: 36px; height: 36px; margin-right: 2px; } .easy-btn svg { width: 20px; height: 20px; } }
+
+/* ---- the mode ---- */
+html.easy { font-size: 125%; }
+html.easy body { font-size: 23px; line-height: 1.75; background: #fff; color: #10202b; letter-spacing: .012em; }
+html.easy main { background: #fff; }
+/* everything in the page body goes dark-on-white. The two picture-based tools (cataract scene, lens simulator) keep their own dark panel. */
+html.easy main :where(section, div, article, aside, header, p, h1, h2, h3, h4, h5, li, ul, ol, dl, dt, dd, a, span, em, strong, b, i, small, figure, figcaption, blockquote, cite, nav, details, summary, label, button, table, th, td):not(.cx, .cx *, .vs, .vs *, .compare4, .compare4 *) {
+  background: none !important; color: #10202b !important; text-shadow: none !important; box-shadow: none !important; border-color: #6b7a86 !important; -webkit-text-fill-color: currentColor !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+}
+html.easy main :not(.cx, .cx *, .vs, .vs *, .compare4, .compare4 *)::before,
+html.easy main :not(.cx, .cx *, .vs, .vs *, .compare4, .compare4 *)::after { background: none !important; box-shadow: none !important; border-color: transparent !important; }
+html.easy main .hero-video, html.easy main .bg-video, html.easy main .rot-media, html.easy main .harbour { display: none !important; }
+html.easy main :where(h1, h2, h3) { font-weight: 400; }
+html.easy main p, html.easy main li, html.easy main dd { font-weight: 400; }
+html.easy main a:not(.btn, .cx *, .vs *) { text-decoration: underline; text-underline-offset: .18em; color: #0a4a66 !important; }
+html.easy main :is(.btn, .btn *, .book-btn, .choices4 button[aria-pressed=true]):not(.cx *, .vs *) { background: #10202b !important; color: #fff !important; border: 2px solid #10202b !important; text-decoration: none !important; }
+html.easy main .btn.ghost:not(.cx *, .vs *), html.easy main .btn.ghost *:not(.cx *, .vs *), html.easy main .choices4 button[aria-pressed=false] { background: #fff !important; color: #10202b !important; }
+html.easy main section:not(.cx) { border-bottom: 1px solid #c9d2d9; }
+html.easy main .vs { background: #131f33; border-radius: 22px; padding: clamp(20px, 3vw, 36px); }
+html.easy main :focus-visible { outline: 3px solid #0a4a66; outline-offset: 3px; }
+/* the cataract scene has a fixed-size text box, so its type is set in px here: a little larger than normal, but it must still fit */
+html.easy .cx-step p { font-size: 20px; line-height: 1.55; color: #fff; } html.easy .cx-step h3 { font-size: 27px; }
+html.easy .cx h2 { font-size: 40px; }
+@media (max-width: 860px) { html.easy .cx-step p { font-size: 17px; line-height: 1.45; } html.easy .cx-step h3 { font-size: 22px; } html.easy .cx h2 { font-size: 24px; } html.easy .cx-on .cx-cap { font-size: 13px; } }
+
+/* header: always solid (it is see-through over the home hero), and trimmed so the larger type still fits on one line */
+html.easy .site-header { background: #131f33 !important; }
+html.easy .site-header .top-phone span { display: none; }
+html.easy .site-header .topnav { gap: clamp(10px, 1.3vw, 22px); }
+html.easy .site-header .topnav a { font-size: .8rem; }
+/* home "Meet Dr. Talany" row: text sat on top of the photo and the other cards hid their text until hover */
+html.easy main .g-row { flex-wrap: wrap; height: auto !important; gap: 18px; }
+html.easy main .g-card, html.easy main .g-card.g-photo { flex: 1 1 280px !important; height: auto !important; min-height: 0 !important; padding: 22px !important; border: 1px solid #6b7a86 !important; border-radius: 18px; }
+html.easy main .g-card p { max-height: none !important; }
+html.easy main .g-photo a { position: static !important; display: block; padding: 0 !important; }
+html.easy main .g-photo img { position: static !important; width: 100%; height: auto !important; aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 14px; transform: none !important; }
+html.easy main .g-photo .g-ic { display: none; }
+html.easy main .g-card p { opacity: 1 !important; }
+/* no small print: labels and tags come up to a readable size */
+html.easy main :is(.kicker, .guide-tag, .tl-year, .eyebrow, .crumbs, .crumbs a, small, figcaption):not(.cx *, .vs *) { font-size: 17px !important; letter-spacing: .06em; }
+/* chosen option in any picker is filled dark, so the choice is obvious */
+html.easy main button[aria-pressed=true]:not(.cx *, .vs *), html.easy main [role=tab][aria-selected=true]:not(.cx *, .vs *) { background: #10202b !important; color: #fff !important; border-color: #10202b !important; }
+html.easy main button:not(.cx *, .vs *) { border-width: 2px !important; font-size: 1rem; }
+/* the clear lens picture needs its dark backing to be seen */
+html.easy main .lo-orb { background: #131f33 !important; border-radius: 22px; }
+html.easy main .kicker span:not(.k-name) { font-size: 1em !important; }
+/* larger type must never push a column wider than the screen */
+html.easy main :where(section, div, li, article) > * { min-width: 0; }
+html.easy main :where(h1, h2, h3, p, li, blockquote, a) { overflow-wrap: break-word; white-space: normal !important; }
+html.easy main [class*=grid], html.easy main [class*=intro] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+@media (max-width: 600px) { html.easy main h1, html.easy main h2 { font-size: clamp(30px, 9vw, 40px) !important; line-height: 1.15; } html.easy body { font-size: 21px; } }
+/* no fade-in on scroll: everything is simply there */
+html.easy main .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.easy main .lo-orb { mix-blend-mode: normal !important; margin: 0 auto !important; max-width: 420px; overflow: hidden; }
+html.easy main .lo-choices { flex-wrap: wrap; gap: 10px; } html.easy main .lo-choices button { padding: 10px 18px !important; white-space: nowrap !important; }
