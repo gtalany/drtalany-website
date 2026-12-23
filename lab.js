@@ -48,7 +48,8 @@
       ['far', 'mid', 'near'].forEach(function (z, i) {
         var on = state.glasses === 'on', g = on && z !== 'far' && L[z] > .7, b = !on ? L[z] : z === 'near' ? 0 : z === 'mid' ? Math.min(L.mid, .6) : L.far + 2.4; /* reading glasses: clear up close, better at arm's length, blurry far away */
         var shown = b + (ast ? 1.1 : 0);
-        var f = (b ? 'blur(' + (b * k).toFixed(2) + 'px) ' : '') + (ast ? 'url(#vs-astig)' : '') || 'none'; zones[z].forEach(function (el) { el.style.filter = f; });
+        /* anything the meter calls Clear is drawn fully sharp: a tiny blur made iPhones redraw the whole picture soft (George, 23 Dec 2026) */
+        var f = (b >= .7 ? 'blur(' + (b * k).toFixed(2) + 'px) ' : '') + (ast ? 'url(#vs-astig)' : '') || 'none'; zones[z].forEach(function (el) { el.style.filter = f; });
         rows[i].querySelector('i').style.setProperty('--v', Math.max(.08, 1 - shown / 6.4).toFixed(2));
         rows[i].querySelector('span').textContent = word(shown, g && !ast);
       });

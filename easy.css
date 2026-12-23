@@ -107,3 +107,13 @@ html.easy main :is(.pt-line, .pv-line, .polaris-motto), html.easy main :is(.pt-l
 html.easy main .easy-affil-box { display: block; padding-top: 28px; padding-bottom: 28px; }
 html.easy main .easy-affil { margin: 8px 0 0; padding-left: 1.2em; columns: 2 20rem; column-gap: 48px; }
 html.easy main .easy-affil li { break-inside: avoid; margin: 0 0 8px; }
+
+/* 23 Dec 2026 (George, on his phone): the logo card was empty, and the cataract scene stayed dark blue */
+html.easy main .polaris .pv-logo { opacity: 1 !important; transform: none !important; }
+html.easy main .cx, html.easy main .cx-stage { background: #fff !important; color: #10202b !important; }
+html.easy main .cx :is(h2, .eyebrow, .cx-step h3, .cx-step p, figcaption, figcaption *) { color: #10202b !important; }
+html.easy main .cx-art { background: #0b1424; border-radius: 22px; overflow: hidden; }
+html.easy main .cx-bar { background: #c9d2d9 !important; } html.easy main .cx-bar * { background: #0a4a66 !important; }
+html.easy main .cx-pic { border-color: #6b7a86 !important; }
+/* lens simulator: the Day/Night and On/Off buttons ran off the side of a phone */
+html.easy main .vs-seg span { flex-basis: 100% !important; }
