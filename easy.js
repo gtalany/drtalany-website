@@ -28,6 +28,19 @@
     if (right) right.insertBefore(make('easy-btn', false), right.firstChild);
     var fine = document.querySelector('footer .foot-fine');
     if (fine) fine.appendChild(make('easy-foot', true));
+    // About page: the sliding logo strip is unreadable on white, so the same list is offered in words (taken from the logos' own descriptions)
+    var set = document.querySelector('.affil .affil-set');
+    if (set) {
+      var ul = document.createElement('ul'); ul.className = 'easy-affil';
+      [].forEach.call(set.children, function (li) {
+        var im = li.querySelector('img'), t = im ? im.alt : li.textContent.trim();
+        if (t) { var x = document.createElement('li'); x.textContent = t; ul.appendChild(x); }
+      });
+      var box = document.createElement('div'); box.className = 'wrap easy-affil-box';
+      var h = document.createElement('p'); h.className = 'eyebrow'; h.textContent = 'Memberships and affiliations';
+      box.appendChild(h); box.appendChild(ul);
+      var sec = set.closest('.affil'); sec.parentNode.insertBefore(box, sec.nextSibling);
+    }
     paint();
   });
 })();

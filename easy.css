@@ -43,7 +43,6 @@ html.easy main .g-card, html.easy main .g-card.g-photo { flex: 1 1 280px !import
 html.easy main .g-card p { max-height: none !important; }
 html.easy main .g-photo a { position: static !important; display: block; padding: 0 !important; }
 html.easy main .g-photo img { position: static !important; width: 100%; height: auto !important; aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 14px; transform: none !important; }
-html.easy main .g-photo .g-ic { display: none; }
 html.easy main .g-card p { opacity: 1 !important; }
 /* no small print: labels and tags come up to a readable size */
 html.easy main :is(.kicker, .guide-tag, .tl-year, .eyebrow, .crumbs, .crumbs a, small, figcaption):not(.cx *, .vs *) { font-size: 17px !important; letter-spacing: .06em; }
@@ -53,12 +52,58 @@ html.easy main button:not(.cx *, .vs *) { border-width: 2px !important; font-siz
 /* the clear lens picture needs its dark backing to be seen */
 html.easy main .lo-orb { background: #131f33 !important; border-radius: 22px; }
 html.easy main .kicker span:not(.k-name) { font-size: 1em !important; }
-/* larger type must never push a column wider than the screen */
-html.easy main :where(section, div, li, article) > * { min-width: 0; }
+/* ---- layout: a simple reading layout that reflows at any width ----
+   The normal site's columns are sized for normal type. With type 25% larger they squeeze, so here every grid becomes "as many columns of at
+   least ~21rem as fit" (one column on phones and tablets, two on a laptop, three on a big desktop), nothing is pinned in place, and nothing is fixed-height. */
+html.easy main *:not(.cx, .cx *, .vs, .vs *, .compare4, .compare4 *, svg, svg *) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)) !important; grid-template-rows: none !important; grid-template-areas: none !important;
+  grid-column: auto !important; grid-row: auto !important; min-width: 0; max-width: 100%; flex-wrap: wrap;
+}
+html.easy main :where(section, header, .hero, .page-hero):not(.cx, .cx *, .vs, .vs *) { min-height: 0 !important; height: auto !important; }
 html.easy main :where(h1, h2, h3, p, li, blockquote, a) { overflow-wrap: break-word; white-space: normal !important; }
-html.easy main [class*=grid], html.easy main [class*=intro] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-@media (max-width: 600px) { html.easy main h1, html.easy main h2 { font-size: clamp(30px, 9vw, 40px) !important; line-height: 1.15; } html.easy body { font-size: 21px; } }
+html.easy main h1:not(.vh, .kicker, .cx *) { font-size: clamp(34px, 4.4vw, 58px) !important; line-height: 1.12 !important; }
+html.easy main h2:not(.cx *, .vs *) { font-size: clamp(29px, 3.2vw, 44px) !important; line-height: 1.16 !important; }
+html.easy main h3:not(.cx *, .vs *) { font-size: clamp(23px, 2vw, 28px) !important; line-height: 1.25 !important; }
+@media (max-width: 600px) { html.easy body { font-size: 21px; } }
 /* no fade-in on scroll: everything is simply there */
 html.easy main .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 html.easy main .lo-orb { mix-blend-mode: normal !important; margin: 0 auto !important; max-width: 420px; overflow: hidden; }
 html.easy main .lo-choices { flex-wrap: wrap; gap: 10px; } html.easy main .lo-choices button { padding: 10px 18px !important; white-space: nowrap !important; }
+/* philosophy page: the scrolling twilight scene becomes plain text, every step shown one after another, logo on a dark card */
+html.easy main .polaris .tw-back, html.easy main .polaris .tw-focusbar, html.easy main .polaris .pv-dots, html.easy main .polaris .pv-iris, html.easy main .polaris .pv-hint, html.easy main .polaris .pv-lead { display: none !important; }
+html.easy main .polaris .pv-track { height: auto !important; }
+html.easy main .polaris .pv-stage { position: static !important; display: block !important; height: auto !important; overflow: visible !important; padding: 48px 22px !important; max-width: 46rem; }
+html.easy main .polaris .pv-copy { height: auto !important; padding: 0; }
+html.easy main .polaris .pv-step { position: static !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: auto; max-width: none; margin: 0 0 40px !important; text-align: left; }
+html.easy main .polaris .pv-art { background: #131f33 !important; border-radius: 22px; padding: 28px; max-width: 420px; margin: 0 auto !important; }
+html.easy main .polaris .pv-part { opacity: 1 !important; filter: none !important; }
+/* a film with words on top of it: the words go underneath instead */
+html.easy main .vbox { display: block !important; height: auto !important; aspect-ratio: auto !important; overflow: visible !important; }
+html.easy main .vbox video, html.easy main .vbox img { position: static !important; display: block; width: 100%; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
+html.easy main .vbox .vbox-text { position: static !important; transform: none !important; padding: 22px 0 0 !important; text-align: left; max-width: none; }
+/* lens options: picture on top, centred, then the words */
+html.easy main .lo-grid { display: block !important; max-width: 46rem; margin: 0 auto; }
+html.easy main .lo-cap { margin: 10px 0 22px !important; text-align: center; }
+/* about: the sliding row of white logos cannot be read on white, and the same memberships are listed in words just below it */
+html.easy main .affil { display: none !important; }
+/* about: the training timeline becomes a plain list */
+html.easy main .tl-list { display: block !important; padding: 0 !important; }
+html.easy main .tl-line, html.easy main .tl-dot { display: none !important; }
+html.easy main .tl-item { position: static !important; opacity: 1 !important; transform: none !important; margin: 0 0 22px !important; padding: 0 !important; width: auto !important; text-align: left !important; }
+/* line icons are always fully drawn, in ink */
+html.easy main :is(.w-ic, .s-ic, .ico, .tile) svg { color: #0a4a66 !important; opacity: 1 !important; }
+html.easy main svg:not(.cx *, .vs *, .pv-art *) * { stroke-dashoffset: 0 !important; animation: none !important; }
+html.easy main :is(.w-ic, .s-ic, .g-ic, .ico) svg, html.easy main :is(.w-ic, .s-ic, .g-ic, .ico) svg [stroke]:not([stroke=none]) { stroke: #0a4a66 !important; }
+html.easy main :is(.w-ic, .s-ic, .g-ic, .ico) { border: 1px solid #6b7a86 !important; }
+/* testimonials: only the current quote is shown, never a faint second one beside it */
+html.easy main .rot-stage { display: block !important; height: auto !important; min-height: 0 !important; }
+html.easy main .rot-line { position: static !important; transform: none !important; display: none !important; opacity: 1 !important; visibility: visible !important; }
+html.easy main .rot-line.is-on { display: block !important; }
+html.easy main .lo-orb { width: min(100%, 420px) !important; aspect-ratio: 1; }
+html.easy main .lo-orb img { width: 100% !important; max-width: 100% !important; height: 100% !important; margin: 0 !important; transform: none !important; }
+/* lines that light up word by word are simply shown */
+html.easy main :is(.pt-line, .pv-line, .polaris-motto), html.easy main :is(.pt-line, .pv-line, .polaris-motto) * { opacity: 1 !important; color: #10202b !important; -webkit-text-fill-color: #10202b !important; transition: none !important; }
+.easy-affil-box { display: none; }
+html.easy main .easy-affil-box { display: block; padding-top: 28px; padding-bottom: 28px; }
+html.easy main .easy-affil { margin: 8px 0 0; padding-left: 1.2em; columns: 2 20rem; column-gap: 48px; }
+html.easy main .easy-affil li { break-inside: avoid; margin: 0 0 8px; }
